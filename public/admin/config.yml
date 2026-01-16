@@ -1,0 +1,22 @@
+backend:
+  name: git-gateway
+  branch: main
+
+publish_mode: edidorial_workflow
+
+media_folder: "src/assets"
+public_folder: "/assets"
+collections:
+  - name: "blog" # Utilisé dans les routes, par exemple, /admin/collections/blog
+    label: "Blog" # Utilisé dans l'UI
+    folder: "src/pages/blog" # Chemin d'accès au dossier dans lequel les documents sont conservés
+    create: true # Permettre aux utilisateurs de créer de nouveaux documents dans cette collection
+    slug: "{{slug}}"
+    fields: # Les champs de chaque document, généralement en tête de page
+      - { label: "Mise en page", name: "layout", widget: "hidden", default: "blog" }
+      - { label: "Titre", name: "title", widget: "string" }
+      - { label: "Date de publication", name: "date", widget: "datetime" }
+      - { label: "Image mise en avant", name: "thumbnail", widget: "image" }
+      - { label: "Note (sur une échelle de 1 à 5)", name: "rating", widget: "number" }
+      - { label: "Corps", name: "body", widget: "markdown" }
+
